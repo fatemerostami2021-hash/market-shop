@@ -4,7 +4,7 @@ import { IoBasketOutline, IoCafeOutline, IoFastFoodOutline, IoLeafOutline, IoPiz
 
 export interface SubCategory { slug: string; fa: string; en: string }
 export interface Category {
-  slug: string; fa: string; en: string; count: string
+  slug: string; fa: string; en: string; count: number
   icon: IconType
   home: boolean // نمایش در دایره‌های صفحه اصلی
   menu: boolean // نمایش در مگامنو
@@ -12,23 +12,23 @@ export interface Category {
 }
 
 export const CATEGORIES: Category[] = [
-  { slug: 'staples', icon: IoBasketOutline, fa: 'کالاهای اساسی', en: 'Staples', count: '۶۵۰ کالا', home: true, menu: false,
+  { slug: 'staples', icon: IoBasketOutline, fa: 'کالاهای اساسی', en: 'Staples', count: 650, home: true, menu: false,
     sub: [{ slug: 'rice', fa: 'برنج', en: 'Rice' }, { slug: 'oil', fa: 'روغن', en: 'Oil' }, { slug: 'pasta', fa: 'ماکارونی', en: 'Pasta' }] },
-  { slug: 'fruits-veg', icon: IoLeafOutline, fa: 'میوه و سبزی', en: 'Fruits & Vegetables', count: '۲۸۰ کالا', home: true, menu: true,
+  { slug: 'fruits-veg', icon: IoLeafOutline, fa: 'میوه و سبزی', en: 'Fruits & Vegetables', count: 280, home: true, menu: true,
     sub: [{ slug: 'fruits', fa: 'میوه تازه', en: 'Fresh fruit' }, { slug: 'veg', fa: 'سبزیجات', en: 'Vegetables' }, { slug: 'herbs', fa: 'سبزی خوردن', en: 'Herbs' }] },
-  { slug: 'bread', icon: IoPizzaOutline, fa: 'نان و شیرینی', en: 'Bakery', count: '۱۶۰ کالا', home: true, menu: false,
+  { slug: 'bread', icon: IoPizzaOutline, fa: 'نان و شیرینی', en: 'Bakery', count: 160, home: true, menu: false,
     sub: [{ slug: 'bread', fa: 'نان', en: 'Bread' }, { slug: 'pastry', fa: 'شیرینی', en: 'Pastry' }] },
-  { slug: 'dairy', icon: IoWaterOutline, fa: 'لبنیات', en: 'Dairy', count: '۲۴۰ کالا', home: true, menu: true,
+  { slug: 'dairy', icon: IoWaterOutline, fa: 'لبنیات', en: 'Dairy', count: 240, home: true, menu: true,
     sub: [{ slug: 'milk', fa: 'شیر', en: 'Milk' }, { slug: 'cheese', fa: 'پنیر', en: 'Cheese' }, { slug: 'yogurt', fa: 'ماست', en: 'Yogurt' }] },
-  { slug: 'protein', icon: IoRestaurantOutline, fa: 'پروتئینی', en: 'Meat & Protein', count: '۱۹۰ کالا', home: true, menu: true,
+  { slug: 'protein', icon: IoRestaurantOutline, fa: 'پروتئینی', en: 'Meat & Protein', count: 190, home: true, menu: true,
     sub: [{ slug: 'chicken', fa: 'مرغ', en: 'Chicken' }, { slug: 'beef', fa: 'گوشت قرمز', en: 'Beef' }, { slug: 'fish', fa: 'ماهی', en: 'Fish' }] },
-  { slug: 'breakfast', icon: IoCafeOutline, fa: 'صبحانه', en: 'Breakfast', count: '۲۷۰ کالا', home: true, menu: false,
+  { slug: 'breakfast', icon: IoCafeOutline, fa: 'صبحانه', en: 'Breakfast', count: 270, home: true, menu: false,
     sub: [{ slug: 'jam', fa: 'مربا و عسل', en: 'Jam & honey' }, { slug: 'cereal', fa: 'غلات صبحانه', en: 'Cereal' }] },
-  { slug: 'snacks', icon: IoFastFoodOutline, fa: 'تنقلات', en: 'Snacks', count: '۴۸۰ کالا', home: true, menu: false,
+  { slug: 'snacks', icon: IoFastFoodOutline, fa: 'تنقلات', en: 'Snacks', count: 480, home: true, menu: false,
     sub: [{ slug: 'chips', fa: 'چیپس و پفک', en: 'Chips' }, { slug: 'nuts', fa: 'آجیل', en: 'Nuts' }, { slug: 'chocolate', fa: 'شکلات', en: 'Chocolate' }] },
-  { slug: 'drinks', icon: IoWineOutline, fa: 'نوشیدنی', en: 'Drinks', count: '۳۲۰ کالا', home: true, menu: true,
+  { slug: 'drinks', icon: IoWineOutline, fa: 'نوشیدنی', en: 'Drinks', count: 320, home: true, menu: true,
     sub: [{ slug: 'juice', fa: 'آبمیوه', en: 'Juice' }, { slug: 'soda', fa: 'نوشابه', en: 'Soft drinks' }, { slug: 'tea', fa: 'چای و قهوه', en: 'Tea & coffee' }] },
-  { slug: 'household', icon: IoSparklesOutline, fa: 'شوینده و بهداشتی', en: 'Household', count: '۳۹۰ کالا', home: false, menu: false,
+  { slug: 'household', icon: IoSparklesOutline, fa: 'شوینده و بهداشتی', en: 'Household', count: 390, home: false, menu: false,
     sub: [{ slug: 'cleaning', fa: 'شوینده', en: 'Cleaning' }, { slug: 'paper', fa: 'دستمال و کاغذی', en: 'Paper goods' }] },
 ]
 

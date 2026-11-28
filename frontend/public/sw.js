@@ -1,5 +1,5 @@
 // Service worker ساده: فایل‌های ثابت کش می‌شوند و در قطعی اینترنت صفحهٔ آفلاین نشان داده می‌شود
-const VERSION = 'kimia-v1'
+const VERSION = 'kimia-v2'
 const PRECACHE = ['/offline.html', '/icons/icon-192.png', '/icons/icon-512.png']
 
 self.addEventListener('install', (e) => {

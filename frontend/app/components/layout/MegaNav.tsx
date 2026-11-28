@@ -10,30 +10,11 @@ const CATEGORIES = ALL_CATEGORIES.filter((c) => c.menu)
 
 type Section = 'categories' | 'best' | 'new'
 
-const T = {
-  fa: {
-    categories: 'دسته‌بندی کالاها', best: 'پرفروش‌ها', new: 'تازه‌ها',
-    filters: 'فیلترها', price: 'محدوده قیمت (تومان)', min: 'از', max: 'تا',
-    brands: 'برند', discounted: 'فقط کالاهای تخفیف‌دار', sort: 'مرتب‌سازی',
-    apply: 'اعمال فیلتر', reset: 'پاک کردن',
-    sorts: { newest: 'جدیدترین', cheap: 'ارزان‌ترین', expensive: 'گران‌ترین' },
-    viewAll: 'مشاهده همه',
-  },
-  en: {
-    categories: 'Categories', best: 'Best Sellers', new: 'New Arrivals',
-    filters: 'Filters', price: 'Price range', min: 'From', max: 'To',
-    brands: 'Brand', discounted: 'Discounted only', sort: 'Sort by',
-    apply: 'Apply filters', reset: 'Reset',
-    sorts: { newest: 'Newest', cheap: 'Cheapest', expensive: 'Most expensive' },
-    viewAll: 'View all',
-  },
-}
-
 const BRANDS = ['Brand A', 'Brand B', 'Brand C', 'Brand D']
 
 export default function MegaNav() {
-  const { locale } = useLocale()
-  const t = T[locale]
+  const { locale, t: all } = useLocale()
+  const t = { ...all.nav, viewAll: all.common.viewAll }
   const router = useRouter()
 
   const [open, setOpen] = useState<Section | null>(null)
@@ -69,6 +50,7 @@ export default function MegaNav() {
 
   const trigger = (s: Section) => (
     <button
+      type="button"
       key={s}
       onMouseEnter={() => openNow(s)}
       onMouseLeave={scheduleClose}

@@ -12,18 +12,20 @@ import Footer from './components/layout/Footer'
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-hyper-light-bg dark:bg-hyper-dark-bg text-hyper-light-text dark:text-hyper-dark-text transition-colors duration-500">
+    <div className="min-h-screen bg-hyper-light-bg dark:bg-hyper-dark-bg text-hyper-light-text dark:text-hyper-dark-text transition-colors duration-500">
       <Header />
-      <Hero />
-      <CategoryCircles />
-      <FeaturedProducts title="پیشنهادهای ویژه هایپرینو" subtitle="فرصت محدود" variant="discount" />
-      <DiscountBanner />
-      <FeaturedProducts title="پرفروش‌های این هفته" subtitle="انتخاب هزاران مشتری" variant="best" />
-      <WhyUs />
-      <Bundles />
-      <AppDownload />
-      <Newsletter />
+      <main id="main">
+        <Hero />
+        <CategoryCircles />
+        <FeaturedProducts variant="discount" />
+        <DiscountBanner />
+        <FeaturedProducts variant="best" />
+        <WhyUs />
+        <Bundles />
+        <AppDownload />
+        <Newsletter />
+      </main>
       <Footer />
-    </main>
+    </div>
   )
 }

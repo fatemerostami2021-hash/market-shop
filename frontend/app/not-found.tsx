@@ -1,13 +1,15 @@
 import Link from 'next/link'
 import PageShell from './components/layout/PageShell'
+import { getT } from '../src/i18n/server'
 
-export default function NotFound() {
+export default async function NotFound() {
+  const { t } = await getT()
   return (
     <PageShell>
       <div className="text-center py-20">
-        <p className="text-6xl font-black text-hyper-dark-accent mb-4">۴۰۴</p>
-        <p className="text-gray-500 mb-6">صفحه‌ای که دنبالش بودید پیدا نشد.</p>
-        <Link href="/" className="inline-block bg-hyper-dark-sale text-white font-bold rounded-xl px-8 py-3">بازگشت به خانه</Link>
+        <h1 className="text-6xl font-black text-hyper-dark-accent mb-4">{t.notFound.code}</h1>
+        <p className="text-gray-600 dark:text-gray-400 mb-6">{t.notFound.text}</p>
+        <Link href="/" className="inline-block bg-red-700 text-white font-bold rounded-xl px-8 py-3">{t.common.backHome}</Link>
       </div>
     </PageShell>
   )

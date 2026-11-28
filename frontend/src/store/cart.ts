@@ -2,7 +2,8 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
-export interface CartItem { id: number; name: string; price: number; image: string; qty: number }
+// نام فارسی و انگلیسی هر دو ذخیره می‌شود تا با تغییر زبان، سبد هم ترجمه شود
+export interface CartItem { id: number; name: string; nameEn?: string; price: number; image: string; qty: number }
 interface CartState {
   items: CartItem[]
   add: (i: Omit<CartItem, 'qty'>) => void

@@ -1,16 +1,21 @@
 'use client'
+import { useRouter } from 'next/navigation'
 import { IoLanguageOutline } from 'react-icons/io5'
 import { useLocale } from './LocaleProvider'
 
 export default function LanguageSwitch() {
-  const { locale, setLocale } = useLocale()
+  const { locale, setLocale, t } = useLocale()
+  const router = useRouter()
+  const next = locale === 'fa' ? 'en' : 'fa'
   return (
     <button
-      onClick={() => setLocale(locale === 'fa' ? 'en' : 'fa')}
-      aria-label="Change language"
+      type="button"
+      onClick={() => { setLocale(next); router.refresh() }}
+      aria-label={t.header.language}
+      lang={next}
       className="flex items-center gap-1 text-sm border border-hyper-light-border dark:border-hyper-dark-border rounded-full px-3 py-1.5 hover:border-hyper-light-accent transition-colors"
     >
-      <IoLanguageOutline /> {locale === 'fa' ? 'EN' : 'فا'}
+      <IoLanguageOutline aria-hidden="true" /> {next === 'en' ? 'EN' : 'فا'}
     </button>
   )
 }

@@ -2,9 +2,10 @@ import type { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'کیمیا مارت — هایپرمارکت آنلاین',
+    id: '/',
+    name: 'کیمیا مارت — هایپرمارکت آنلاین | Kimia Mart',
     short_name: 'کیمیا مارت',
-    description: 'فروشگاه آنلاین هایپرمارکت کیمیا',
+    description: 'فروشگاه آنلاین هایپرمارکت کیمیا | Kimia online hypermarket',
     start_url: '/',
     scope: '/',
     display: 'standalone',

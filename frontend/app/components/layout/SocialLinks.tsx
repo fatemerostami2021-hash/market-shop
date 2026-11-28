@@ -1,20 +1,22 @@
+'use client'
 import { FaTelegramPlane } from 'react-icons/fa'
 import { IoLogoInstagram, IoLogoLinkedin, IoLogoWhatsapp } from 'react-icons/io5'
 import { SITE } from '../../../src/data/site'
-
-const ITEMS = [
-  { href: SITE.social.telegram, label: 'تلگرام', Icon: FaTelegramPlane },
-  { href: SITE.social.instagram, label: 'اینستاگرام', Icon: IoLogoInstagram },
-  { href: SITE.social.linkedin, label: 'لینکدین', Icon: IoLogoLinkedin },
-  { href: SITE.social.whatsapp, label: 'واتساپ', Icon: IoLogoWhatsapp },
-]
+import { useLocale } from '../LocaleProvider'
 
 export default function SocialLinks({ className = '' }: { className?: string }) {
+  const { t } = useLocale()
+  const items = [
+    { href: SITE.social.telegram, label: t.social.telegram, Icon: FaTelegramPlane },
+    { href: SITE.social.instagram, label: t.social.instagram, Icon: IoLogoInstagram },
+    { href: SITE.social.linkedin, label: t.social.linkedin, Icon: IoLogoLinkedin },
+    { href: SITE.social.whatsapp, label: t.social.whatsapp, Icon: IoLogoWhatsapp },
+  ]
   return (
     <div className={className}>
-      {ITEMS.map(({ href, label, Icon }) => (
+      {items.map(({ href, label, Icon }) => (
         <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="hover:text-hyper-dark-accent transition-colors">
-          <Icon />
+          <Icon aria-hidden="true" />
         </a>
       ))}
     </div>
